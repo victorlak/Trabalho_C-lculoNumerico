@@ -1,0 +1,34 @@
+regra_trapezio <- function(f, a, b, n) {
+  h <- (b - a) / n
+  x <- a + 0:n * h
+  y <- f(x)
+  resultado <- (h / 2) * (y[1] + 2 * sum(y[2:n]) + y[n + 1])
+  return(resultado)
+}
+
+regra_ponto_medio <- function(f, a, b, n) {
+  h <- (b - a) / n
+  x <- a + (0:(n - 1) + 0.5) * h
+  y <- f(x)
+  resultado <- h * sum(y)
+  return(resultado)
+}
+
+regra_simpson <- function(f, a, b, n) {
+  if (n %% 2 != 0) stop("n deve ser par para a regra de Simpson")
+  h <- (b - a) / n
+  x <- a + 0:n * h
+  y <- f(x)
+  resultado <- (h / 3) * (y[1] + 
+                            4 * sum(y[seq(2, n, by = 2)]) + 
+                            2 * sum(y[seq(3, n - 1, by = 2)]) + 
+                            y[n + 1])
+  return(resultado)
+}
+
+# Exemplo de uso:
+f <- function(x) 1/x
+regra_trapezio(f, 1, 2, 4)
+regra_ponto_medio(f,1,2,4)
+regra_simpson(f,1,2,4)
+
